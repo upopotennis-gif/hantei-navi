@@ -137,6 +137,30 @@ input[type=search]{flex:1 1 200px}
 .note{font-size:12px;color:var(--sub)}
 .morebox{display:flex;justify-content:center;margin-top:14px}
 .morebox button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 22px;cursor:pointer}
+/* ---------- 使い方 ---------- */
+.helpbtn{margin-left:auto;align-self:center;border:1px solid var(--navy);background:var(--card);color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}
+:root[data-theme="dark"] .helpbtn{color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .helpbtn{color:var(--ink)}}
+dialog.help{border:0;border-radius:14px;padding:0;width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--card);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:auto}
+dialog.help::backdrop{background:rgba(16,22,30,.55)}
+.help .hd{position:sticky;top:0;background:var(--navy);color:var(--navy-ink);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.help .hd h2{margin:0;font-size:18px;text-wrap:balance}
+.help .hd button{margin-left:auto;border:0;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
+.help .bd{padding:16px 18px 6px;display:flex;flex-direction:column;gap:16px}
+.help section h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
+.help section h3 .no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--marker);color:var(--marker-ink);font-family:var(--num);font-size:15px}
+.help p,.help li{font-size:13.5px;line-height:1.7;margin:0}
+.help ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px}
+.help .sample{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;font-size:12.5px}
+.help .sample .lab{color:var(--sub);white-space:nowrap}
+.help .sample > *{min-width:0}
+.help .sample .chips{flex-wrap:wrap;row-gap:4px}
+.help .sample .ratio{flex-wrap:wrap;white-space:normal}
+@media (max-width:520px){.help .sample{grid-template-columns:1fr;gap:2px 0}.help .sample .lab{margin-top:6px}}
+.help .jrow{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px}
+.help .jrow span{display:inline-flex;align-items:center;gap:5px}
+.help .ft{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:13px}
+.help .ft .ok{border:0;background:var(--navy);color:var(--navy-ink);border-radius:8px;padding:8px 22px;font-weight:700;cursor:pointer}
 footer{margin-top:28px;font-size:12px;color:var(--sub);display:flex;flex-direction:column;gap:4px;max-width:70ch}
 .empty{padding:30px 10px;text-align:center;color:var(--sub)}
 @media (max-width:560px){
@@ -154,7 +178,57 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);display:flex;flex-directi
 <header class="top">
   <h1>判定ライン帳<small>2026</small></h1>
   <p>共通テストのB判定ライン・入試科目・配点の割合を、条件をしぼって見比べる</p>
+  <button type="button" class="helpbtn" id="helpBtn">使い方</button>
 </header>
+
+<dialog class="help" id="help" aria-labelledby="helpTitle">
+  <div class="hd"><h2 id="helpTitle">判定ライン帳の使い方</h2><button type="button" id="helpX" aria-label="閉じる">×</button></div>
+  <div class="bd">
+    <section>
+      <h3><span class="no">1</span>自分の点を入れる</h3>
+      <ul>
+        <li><b>得点率で入れる</b>：模試の結果から見込んだ共テの得点率（%）を1つ入れます。</li>
+        <li><b>科目ごとに入れる</b>：受けた科目の点数を入れると、方式ごとに使う科目だけで得点率を計算します。選べる科目は一番有利なものを使います。</li>
+        <li>入れた点数はこの端末の中だけに保存され、どこにも送られません。次に開いたときも残っています。</li>
+      </ul>
+    </section>
+    <section>
+      <h3><span class="no">2</span>しぼりこむ</h3>
+      <ul>
+        <li>国公立／共テ利用私立、系統、地域・都道府県、女子大でしぼれます。大学名や「教育」などの言葉でも探せます。</li>
+        <li>「受ける教科」は、受ける教科のボタンを押して選ぶと、選んだ教科だけで受けられる方式（共テも個別試験も、それ以外の教科がいらないところ）にしぼれます。たとえば国語と外国語を選ぶと、国・英の2教科（または1教科）で受けられるところだけが出ます。何も選ばなければしぼりません。</li>
+        <li>「ほかの条件」で、日程・個別試験のあり／なし・共テの比率・判定・並べ方を変えられます。</li>
+      </ul>
+    </section>
+    <section>
+      <h3><span class="no">3</span>一覧の見方</h3>
+      <div class="sample">
+        <span class="lab">左の大きな数字</span><span><b>B判定ライン</b>（合格可能性60%の目安になる共テの得点率）。下の小さい数字はA判定・C判定のライン。</span>
+        <span class="lab">判定</span><span class="jrow">
+          <span><span class="judge" style="background:var(--jA)">A</span>80%以上</span>
+          <span><span class="judge" style="background:var(--jB)">B</span>60%以上</span>
+          <span><span class="judge" style="background:var(--jC)">C</span>40%以上</span>
+          <span><span class="judge" style="background:var(--jD)">D</span>20%以上</span>
+          <span><span class="judge" style="background:var(--jE)">E</span>それより下</span></span>
+        <span class="lab">共テ・個別</span><span class="chips"><i class="c R">国</i>必須　<i class="c S">数</i>選択（この中から選ぶ）　<i class="c X">理</i>使わない</span>
+        <span class="lab">棒グラフ</span><span class="ratio"><span class="bar" style="width:90px"><i class="kt" style="width:60%"></i><i class="ni" style="width:40%"></i></span><b>60:40</b>共テと個別試験の配点の割合</span>
+      </div>
+      <p>行をタップすると、科目の中身（数Ⅲの有無、理科は基礎か専門か など）、個別試験のB判定の偏差値、共テの判定ごとに必要な個別の偏差値、段階選抜、私立の出願締切などが見られます。</p>
+    </section>
+    <section>
+      <h3><span class="no">4</span>気をつけること</h3>
+      <ul>
+        <li>データは駿台・ベネッセ「データネット2026」です。判定はあくまで目安です。</li>
+        <li>大学によっては英語などに傾斜配点があり、自分で計算した得点率とずれることがあります。</li>
+        <li>科目・配点・日程は変わることがあります。出願前に必ず大学の募集要項で確かめてください。</li>
+      </ul>
+    </section>
+  </div>
+  <div class="ft">
+    <label><input type="checkbox" id="helpHide"> 次から開いたときに表示しない</label>
+    <button type="button" class="ok" id="helpOk">はじめる</button>
+  </div>
+</dialog>
 
 <section class="panel" aria-label="しぼりこみ">
   <div class="row">
@@ -166,7 +240,7 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);display:flex;flex-directi
       </div>
       <div id="pctPane">
         <div class="pctrow"><label for="myPct">自分の共テ得点率</label><input id="myPct" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="72.5"><span class="u">%</span>
-          <span class="note2">模試の結果から見込んだ得点率を入れます。受ける教科は下の「共テで受ける教科」でしぼれます。</span></div>
+          <span class="note2">模試の結果から見込んだ得点率を入れます。受ける教科は下の「受ける教科」でしぼれます。</span></div>
       </div>
       <div id="subjPane" hidden>
       <div class="sgrid" id="sgrid"></div>
@@ -198,8 +272,9 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);display:flex;flex-directi
     </select>
   </div>
   <div class="row">
-    <span class="lbl">共テで受ける教科</span>
-    <div class="subj" id="subj" role="group" aria-label="共テで受ける教科"></div>
+    <span class="lbl">受ける教科</span>
+    <div class="subj" id="subj" role="group" aria-label="受ける教科（選んだ教科だけで受けられる方式にしぼる）"></div>
+    <button type="button" class="more-btn" id="subjClear" hidden>教科をすべて外す</button>
     <button type="button" class="more-btn" id="advBtn" aria-expanded="true">ほかの条件をたたむ</button>
   </div>
   <div class="row adv" id="adv">
@@ -264,6 +339,7 @@ const T = D.T;
 const KT = ['国','地公','数','理','外','情'];
 const NI = ['国','地歴','公民','数','理','外','情'];
 const NI_LAB = ['国','地','公','数','理','外','情'];
+const NI2KT = ['国','地公','地公','数','理','外','情'];
 const rows = D.rows.map((r,i)=>{
   for (const f of ['kd','nd','kc','nc','ex','big','sys','cut','sch']) if (f in r) r[f]=T[r[f]];
   r.kd = r.kd||{}; r.nd = r.nd||{}; r.ex = r.ex||[];
@@ -276,17 +352,24 @@ const rows = D.rows.map((r,i)=>{
   const lo = Array.isArray(r.ktN) ? r.ktN[0] : r.ktN;
   r.selNeed = lo!=null ? Math.max(0, lo-req) : 0;
   r.nijiGaku = r.nc.some(c=>c);
+  // 個別試験の教科を共テの教科（KT）に読みかえる：地歴・公民 → 地公
+  const nreq = new Set(), nsel = new Set();
+  r.nc.forEach((c,i)=>{ if(!c) return; (c[0]==='R'?nreq:nsel).add(NI2KT[i]); });
+  for (const k of nreq) nsel.delete(k);
+  const nlo = Array.isArray(r.niN) ? r.niN[0] : r.niN;
+  r.nReq = [...nreq]; r.nSel = [...nsel];
+  r.nNeed = nsel.size ? Math.max(0, (nlo!=null ? nlo : nreq.size+1) - nreq.size) : 0;
   return r;
 });
 
 const $ = id => document.getElementById(id);
-const state = {kubun:'all', subj:new Set(KT), shown:60, mode:'pct'};
+const state = {kubun:'all', subj:new Set(), shown:60, mode:'pct'};
 let sc = {}, inMode = 'pct', myPct = null;
 try { const s = JSON.parse(localStorage.getItem('hantei-navi4')||'{}');
   if (s.sc) sc = s.sc;
   if (s.inMode) inMode = s.inMode;
   if (s.pct!=null) myPct = s.pct;
-  if (s.subj) state.subj = new Set(s.subj);
+  if (s.subj && s.subj.length<KT.length) state.subj = new Set(s.subj);
 } catch(e){}
 
 // 系統
@@ -317,6 +400,7 @@ for (const k of KT){
   b.onclick=()=>{ state.subj.has(k)?state.subj.delete(k):state.subj.add(k); b.setAttribute('aria-pressed', state.subj.has(k)); save(); update(); };
   $('subj').append(b);
 }
+$('subjClear').onclick=()=>{ state.subj.clear(); document.querySelectorAll('#subj button').forEach(b=>b.setAttribute('aria-pressed',false)); save(); update(); };
 document.querySelectorAll('#kubun button').forEach(b=>b.onclick=()=>{
   state.kubun=b.dataset.v;
   document.querySelectorAll('#kubun button').forEach(x=>x.setAttribute('aria-pressed', x===b));
@@ -456,14 +540,19 @@ function judgeOf(r, s){
   if (!L) return null;
   if (L[0]!=null && s>=L[0]) return 'A'; if (s>=L[1]) return 'B'; if (L[2]!=null && s>=L[2]) return 'C'; if (L[3]!=null && s>=L[3]) return 'D'; return 'E';
 }
+// 選んだ教科だけで受けられるか（共テ・個別試験の両方）
 function subjOk(r){
-  if (state.subj.size===6) return true;
+  const S = state.subj;
+  if (!S.size) return true;
   let req=0, hit=0;
   r.kc.forEach((c,i)=>{ if(!c) return;
-    if (c[0]==='R'){ if(!state.subj.has(KT[i])) req=-1e9; }
-    else if (state.subj.has(KT[i])) hit++;
+    if (c[0]==='R'){ if(!S.has(KT[i])) req=-1e9; }
+    else if (S.has(KT[i])) hit++;
   });
-  return req>=0 && hit>=r.selNeed;
+  if (req<0 || hit<r.selNeed) return false;
+  if (r.nReq.some(k=>!S.has(k))) return false;
+  if (r.nNeed && r.nSel.filter(k=>S.has(k)).length < r.nNeed) return false;
+  return true;
 }
 
 let result=[];
@@ -509,7 +598,8 @@ function update(){
   state.shown=60;
   $('count').textContent = result.length.toLocaleString();
   $('hint').textContent = (jd || sv0==='judge') && !hasSc ? '判定を出すには、上に自分の得点率か点数を入れてください' :
-    (state.subj.size<6 ? '選んだ教科だけで受けられる方式を表示中' : '');
+    (state.subj.size ? `${[...state.subj].map(k=>SUBJ_FULL[k]).join('・')}だけで受けられる方式を表示中` : '');
+  $('subjClear').hidden = !state.subj.size;
   render();
 }
 
@@ -592,6 +682,17 @@ function render(){
   $('moreBtn').textContent = `さらに表示（残り ${(result.length-state.shown).toLocaleString()} 件）`;
 }
 update();
+
+// 使い方：開いたときに表示（「次から表示しない」は点数とは別に保存）
+const help=$('help');
+let helpHidden=false; try { helpHidden = localStorage.getItem('hantei-navi-help')==='hide'; } catch(e){}
+$('helpHide').checked = helpHidden;
+function closeHelp(){ try { localStorage.setItem('hantei-navi-help', $('helpHide').checked ? 'hide' : 'show'); } catch(e){} help.close(); }
+$('helpOk').onclick=closeHelp; $('helpX').onclick=closeHelp;
+help.addEventListener('cancel', e=>{ e.preventDefault(); closeHelp(); });
+help.addEventListener('click', e=>{ if (e.target===help) closeHelp(); });
+$('helpBtn').onclick=()=>help.showModal();
+if (!helpHidden && help.showModal) help.showModal();
 })();
 </script>
 
